@@ -59,3 +59,33 @@ print("\nTop 5 Customers by Spending:")
 
 for customer, spending in customer_spending.most_common(5):
     print(f"{customer}: {spending:.2f}")
+    # Product popularity analysis
+product_views = Counter()
+product_carts = Counter()
+product_purchases = Counter()
+
+for event in events:
+    product = event["product_id"]
+
+    if event["event_type"] == "product_view":
+        product_views[product] += 1
+
+    elif event["event_type"] == "add_to_cart":
+        product_carts[product] += 1
+
+    elif event["event_type"] == "purchase":
+        product_purchases[product] += 1
+
+print("\n===== PRODUCT POPULARITY =====")
+
+print("\nProduct Views:")
+for product, count in product_views.most_common():
+    print(product, ":", count)
+
+print("\nProduct Add-to-Cart:")
+for product, count in product_carts.most_common():
+    print(product, ":", count)
+
+print("\nProduct Purchases:")
+for product, count in product_purchases.most_common():
+    print(product, ":", count)
