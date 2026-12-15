@@ -49,3 +49,13 @@ print("\nRevenue by product:")
 
 for product, revenue in product_revenue.items():
     print(product, ":", round(revenue, 2))
+# Customer-wise purchase analysis
+customer_spending = Counter()
+
+for event in purchases:
+    customer_spending[event["user_id"]] += float(event["amount"])
+
+print("\nTop 5 Customers by Spending:")
+
+for customer, spending in customer_spending.most_common(5):
+    print(f"{customer}: {spending:.2f}")
