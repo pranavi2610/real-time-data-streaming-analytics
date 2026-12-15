@@ -89,3 +89,14 @@ for product, count in product_carts.most_common():
 print("\nProduct Purchases:")
 for product, count in product_purchases.most_common():
     print(product, ":", count)
+    # Daily revenue analysis
+daily_revenue = Counter()
+
+for event in purchases:
+    date = event["timestamp"].split("T")[0]
+    daily_revenue[date] += float(event["amount"])
+
+print("\n===== DAILY REVENUE =====")
+
+for date, revenue in sorted(daily_revenue.items()):
+    print(date, ":", round(revenue, 2))
