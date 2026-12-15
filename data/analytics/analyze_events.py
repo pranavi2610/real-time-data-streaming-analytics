@@ -100,3 +100,12 @@ print("\n===== DAILY REVENUE =====")
 
 for date, revenue in sorted(daily_revenue.items()):
     print(date, ":", round(revenue, 2))
+    # Save daily revenue report
+with open("reports/daily_revenue.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Date", "Total Revenue"])
+
+    for date, revenue in sorted(daily_revenue.items()):
+        writer.writerow([date, round(revenue, 2)])
+
+print("\nDaily revenue report saved to reports/daily_revenue.csv")
