@@ -109,3 +109,12 @@ with open("reports/daily_revenue.csv", "w", newline="", encoding="utf-8") as fil
         writer.writerow([date, round(revenue, 2)])
 
 print("\nDaily revenue report saved to reports/daily_revenue.csv")
+# Save customer spending report
+with open("reports/customer_spending.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Customer ID", "Total Spending"])
+
+    for customer, spending in customer_spending.most_common():
+        writer.writerow([customer, round(spending, 2)])
+
+print("\nCustomer spending report saved to reports/customer_spending.csv")
