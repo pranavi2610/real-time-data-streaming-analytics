@@ -1,0 +1,7 @@
+real-time-data-streaming-analytics/
+├── producer/
+│   └── event_producer.py
+├── data/
+├── consumer/
+├── spark/
+└── ...

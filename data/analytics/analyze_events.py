@@ -1,0 +1,51 @@
+
+import csv
+from collections import Counter
+
+# Read the events file
+with open("data/events.csv", "r", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    events = list(reader)
+
+# Count events
+event_counts = Counter(event["event_type"] for event in events)
+
+print("\n===== EVENT ANALYSIS =====")
+print("Total events:", len(events))
+
+print("\nEvent type counts:")
+for event, count in event_counts.items():
+    print(event, ":", count)
+
+# Analyse purchases
+purchases = [
+    event for event in events
+    if event["event_type"] == "purchase"
+]
+
+revenue = sum(float(event["amount"]) for event in purchases)
+
+print("\nTotal purchases:", len(purchases))
+print("Total revenue:", round(revenue, 2))
+
+# Save summary
+with open("data/event_summary.csv", "w", newline="", encoding="utf-8") as file:
+    writer = csv.writer(file)
+    writer.writerow(["Event Type", "Count"])
+    for event, count in event_counts.items():
+        writer.writerow([event, count])
+
+print("\nSummary saved to data/event_summary.csv")
+# Calculate revenue for each product
+product_revenue = {}
+
+for event in purchases:
+    product = event["product_id"]
+    amount = float(event["amount"])
+
+    product_revenue[product] = product_revenue.get(product, 0) + amount
+
+print("\nRevenue by product:")
+
+for product, revenue in product_revenue.items():
+    print(product, ":", round(revenue, 2))
